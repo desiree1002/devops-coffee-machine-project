@@ -12,3 +12,6 @@ venv/
 *.pem
 *.key
 secrets.json
+
+# log files
+*. log
