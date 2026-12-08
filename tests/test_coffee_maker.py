@@ -59,3 +59,15 @@ def test_add_resources_bad_input():
     assert machine.water == 500
     assert machine.beans == 100
     assert machine.milk == 200
+
+# test brewing espresso when there isnt enough water
+def test_brew_espresso_not_enough_water():
+    #start with only 30ml of water, which is not enough to brew an espresso
+    machine = CoffeeMaker(water=30)
+
+    machine.brew_espresso()
+
+    # resources should be exactly the same as before
+    assert machine.water == 30
+    assert machine.beans == 100
+    assert machine.milk == 200
