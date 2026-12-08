@@ -15,11 +15,18 @@ Hello, this is my repository for the DevOps Continuous Assessment. For this proj
 ## Git Branching Strategy
 To keep things organised and simulate a real development environment, I'm using a **Feature Branch Workflow**:
 * `main`: This is the main branch. I don't push directly here, it's reserved for stable code. The only exception was the initial repository setup (README.md and LICENCE.md).
-* `feature/<issue-number>-<short-description>`: Every time I work on a task from the GitHub project board, I create a new branch (e.g. `feature/5-resource-validation`).
+* **One branch per task**, named `<type>/<issue-number>-<short-description>`. The type shows what kind of work it is:
+  * `feature/` - new features, e.g. `feature/20-security`
+  * `test/` - new tests, e.g. `test/10-latte-brewing`
+  * `ci/` - GitHub Actions, e.g. `ci/19-single-test`
+  * `chore/` - setup and tidying, e.g. `chore/8-pytest-config`
+  * `fix/` - fixing mistakes, e.g. `fix/remove-duplicate-test`
+  * `docs/` - documentation, e.g. `docs/13-readme-fixes`
 * **Pull Requests:** Changes are merged back into `main` using Pull Requests that link directly to their respective issues on the GitHub Board to have full traceability.
+* **Branches are kept** after merging, so the full history of the project can be seen.
 
 ## How to Run the Tests
-Make sure you have Python and `pytest` installed, then run the tests from your terminal with:
+Make sure you have Python and `pytest` installed, then run the tests from the project folder:
 
 ```bash
 python -m pip install -r requirements.txt
