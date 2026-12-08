@@ -28,17 +28,17 @@ python -m pytest
 
 ## CoffeeMaker Class
 A simple class that tracks:
-* water level
-* beans level
-* milk level
-* waste bin full
+* water level (ml)
+* beans level (g)
+* milk level (ml)
 
-And supports:
-* brew_espresso()
-* brew_latte()
-* brew_cappuccino()
-* refill_supplies()
-* empty_waste_bin()
+
+Methods:
+* `add_resources(water, beans, milk)` - adds resources to the machine. Rejects negative numbers or text with a `ValueError`.
+* `brew_espresso()` - uses 50ml water and 10g beans
+* `brew_latte()` - uses 200ml water, 20g beans and 150ml milk
+
+If there isn't enough for a drink, nothing is used up and the machine shows a message instead.
 
 ## Licence
 See [LICENCE.md](LICENCE.md).
