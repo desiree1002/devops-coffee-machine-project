@@ -1,3 +1,14 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# virtual environments
+venv/
+.venv/
+
+# environment and secret files
+.env
+.env.local
+*.pem
+*.key
+secrets.json

@@ -8,6 +8,14 @@ class CoffeeMaker:
 
     # add resources to coffee maker
     def add_resources(self, water:int = 0, beans:int = 0, milk:int = 0):
+        # security check: don't trust the user input, make sure they are positive numbers
+        if not isinstance(water, int) or water < 0:
+            raise ValueError("Water must be a whole number greater than or equal to 0")
+        if not isinstance(beans, int) or beans < 0:
+            raise ValueError("Beans must be a whole number greater than or equal to 0")
+        if not isinstance(milk, int) or milk < 0:
+            raise ValueError("Milk must be a whole number greater than or equal to 0")
+
         self.water += water
         self.beans += beans
         self.milk += milk
