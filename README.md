@@ -1,11 +1,16 @@
-# Coffee Machine Backend
-# Author: Desiree Payoyo
+# Coffee Machine 
+
+Author: Desiree Payoyo
 
 Hello, this is my repository for the DevOps Continuous Assessment. For this project, I built a simple project called Coffee Maker to demonstrate core DevOps workflows such as Agile project tracking, issue management with DoR/DoD, git branching strategies, and unit testing.
 
 ## What's in here?
-* **Core Logic (`coffee_maker.py`):** A Python class that tracks water, beans and milk levels, handles brewing logic (like pulling an espresso or a latte), and catches errors if you ran out of supplies.
-* **Unit Tests (`test_coffee_maker.py`):** A test suite built with `pytest` that checks successful brewing paths and edge cases (like low water or milk exceptions).
+* **`src/coffee_maker.py`:** The CoffeeMaker class. It tracks water, beans and milk, brews espresso and latte, and only uses resources if there's enough for the drink.
+* **`tests/test_coffee_maker.py`:** The test suite, built with `pytest`. It tests the default levels, adding resources, brewing espresso and latte, not having enough water, and rejecting bad input.
+* **`pytest.ini`:** pytest settings so all tests run with one command.
+* **`requirements.txt`:** What the project needs to run the tests (pytest).
+* **`SECURITY.md`:** How to report a security problem.
+* **`.github/`:** The GitHub Actions workflows and the Dependabot settings.
 
 ## Git Branching Strategy
 To keep things organised and simulate a real development environment, I'm using a **Feature Branch Workflow**:
