@@ -1,3 +1,4 @@
+import pytest
 from src.coffee_maker import CoffeeMaker
 
 #tests the constructor
@@ -41,3 +42,20 @@ def test_brew_latte():
     assert machine.water == 300
     assert machine.beans == 80
     assert machine.milk == 50
+
+# security test: bad input should be rejected and not change the resources
+def test_add_resources_bad_input():
+    machine = CoffeeMaker()
+
+    # a negative amount would drain the resources, so it should be rejected
+    with pytest.raises(ValueError):
+        machine.add_resources(water=-500)
+    
+    # text instead of a number should be rejected
+    with pytest.raises(ValueError):
+        machine.add_resources(beans="100")
+    
+    # resources should be exactly the same as before
+    assert machine.water == 500
+    assert machine.beans == 100
+    assert machine.milk == 200
