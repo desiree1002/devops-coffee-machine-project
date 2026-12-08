@@ -1,3 +1,12 @@
+import logging
+
+# set up logging
+# save messages to a file, with the time and level on each line
+logging.basicConfig(filename="coffee_maker.log", level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s",)
+
+
+#create a logger for this file
+logger = logging.getLogger(__name__)
 
 class CoffeeMaker:
     def __init__(self, water:int = 500, beans:int = 100, milk:int = 200):
