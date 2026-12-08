@@ -17,7 +17,8 @@ To keep things organised and simulate a real development environment, I'm using 
 Make sure you have Python and `pytest` installed, then run the tests from your terminal with:
 
 ```bash
-pytest test_coffee_maker.py
+python -m pip install -r requirements.txt
+python -m pytest
 ```
 
 ## CoffeeMaker Class
