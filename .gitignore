@@ -14,4 +14,4 @@ venv/
 secrets.json
 
 # log files
-*. log
+*.log
