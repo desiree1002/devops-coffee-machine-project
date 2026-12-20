@@ -71,3 +71,12 @@ def test_brew_espresso_not_enough_water():
     assert machine.water == 30
     assert machine.beans == 100
     assert machine.milk == 200
+
+# logging test: a failed brew should log a warning
+def test_brew_espresso_not_enough_water_logs_warning(caplog):
+    machine = CoffeeMaker(water=30)
+
+    machine.brew_espresso()
+
+    # caplog collects everything that was logged during the test
+    assert "Not enough resources to brew espresso" in caplog.text
