@@ -64,3 +64,28 @@ jobs:
         with:
           name: coffee-maker-package
           path: coffee-maker.zip
+  
+  
+  # stage 4: deploy - only after a merge into main
+  deploy:
+    runs-on: ubuntu-latest
+    needs: package
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v6
+        with:
+          name: coffee-maker-package
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Unzip package
+        run: unzip coffee-maker.zip -d deploy
+
+      - name: Check deployed package works
+        run: |
+          cd deploy
+          python -c "from src.coffee_maker import CoffeeMaker; print('CoffeeMaker loaded OK')"
