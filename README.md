@@ -114,6 +114,8 @@ I used an AI assistant (ChatGPT) while working on this project.
 * Help with the code for the input validation, logging and the new tests
 * Help with the structure of SECURITY.md and dependabot.yml
 * Help understanding and fixing errors, like pytest not being recognised, Vim, OneDrive blocking Git and the Node.js 20 warning
+* Help writing the README sections
+
 
 ## Licence
 See [LICENCE.md](LICENCE.md).
