@@ -105,5 +105,15 @@ I kept the logging small on purpose: it only logs useful events, not every chang
 * **`main` is protected** with a branch ruleset, so every change has to go through a pull request.
 * **Input validation:** `add_resources()` rejects negative numbers and text, and there's a unit test for it.
 
+## AI Usage
+I used an AI assistant (ChatGPT) while working on this project.
+* Explaining Git, pull requests, GitHub Actions, YAML, CI/CD, pytest, Dependabot and logging in simple words
+* Explaining what each part of my workflow files and the Actions logs means
+* Help planning the work into small steps, branches and commita
+* Help writing the ci-pipeline.yml workflow, including the if: rules for package and deploy
+* Help with the code for the input validation, logging and the new tests
+* Help with the structure of SECURITY.md and dependabot.yml
+* Help understanding and fixing errors, like pytest not being recognised, Vim, OneDrive blocking Git and the Node.js 20 warning
+
 ## Licence
 See [LICENCE.md](LICENCE.md).
