@@ -60,7 +60,7 @@ jobs:
         run: zip -r coffee-maker.zip src requirements.txt README.md
 
       - name: Upload package
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: coffee-maker-package
           path: coffee-maker.zip
